@@ -33,14 +33,15 @@ Tables used: `orders`, `order_items`, `customers`, `sellers`, `products`, `revie
 ├── sql/
 │   ├── 01_exploration.sql
 │   └── 02_build_orders_clean.sql
+│   └── 03_validate_orders_clean.sql
 └── docs/
     └── kpi_definitions.md   (coming soon)
 ```
 
 ## 1. Data exploration
 
-- The dataset contains 99,441 orders from 2016-09-04 to 2018-10-17. Very few orders fall in the first and last months, so trend analysis covers [TODO: e.g. 2017-01 to 2018-08] only.
-- Order statuses: approved, canceled, created, delivered, invoiced, processing, shipped and unavailable. Only delivered orders (96,478) are analysed, because orders with other statuses have not arrived yet or never will.
+- The dataset contains 99,441 orders from 2016-09-04 to 2018-10-17. Very few orders fall in the first and last months, so trend analysis covers 2017-01 to 2018-08.
+- Order statuses: approved, canceled, created, delivered, invoiced, processing, shipped and unavailable. Only delivered orders (96,478) are included, because orders with other statuses have not arrived yet or never will.
 - 8 delivered orders have no delivery date and are excluded, leaving 96,470 orders for analysis.
 - 10% of orders (9,803) contain multiple items, and 1.3% (1,278) involve multiple sellers. Data is aggregated to one row per order before joining, so these orders are not double-counted.
 
