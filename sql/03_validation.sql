@@ -1,15 +1,16 @@
--- check orders_clean table: duplicates, delivery days (min, max, avg, median) and late rate
+-- check orders_clean table: duplicates, cross state delivery rate, delivery days (min, max, avg, median) and late rate
 
 SELECT
   COUNT(*) AS row_count,
   COUNT(DISTINCT order_id) AS order_count,
+  COUNTIF(is_cross_state IS NULL) AS null_cross_state,
+  ROUND(100 * AVG(is_cross_state), 2) AS cross_state_rate_pct,
   MIN(delivery_days) AS min_delivery_days,
   MAX(delivery_days) AS max_delivery_days,
-  ROUND(AVG(delivery_days),1) AS avg_delivery_days,
+  ROUND(AVG(delivery_days), 1) AS avg_delivery_days,
   APPROX_QUANTILES(delivery_days, 2)[OFFSET(1)] AS median_delivery_days,
-  ROUND(100*AVG(is_late),2) AS late_rate_percentage
+  ROUND(100 * AVG(is_late), 2) AS late_rate_pct
 FROM `olist.orders_clean`;
-
 
 -- Check missing values in reviews and price
 
